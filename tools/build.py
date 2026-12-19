@@ -59,6 +59,7 @@ def page(fn, title, desc, h1crumb, body, schema=None):
 <a class="brand" href="index.html"><b>{NAME}</b><small>Connecticut Divorce Appeals</small></a>
 <nav class="main" id="mainnav" aria-label="Main">{nav}<a class="navcta" href="contact.html">Consultation</a></nav>
 <a class="phone" href="tel:{PHONE_TEL}"><small>20-day deadline? Call</small>{PHONE}</a>
+<a class="mcall" href="tel:{PHONE_TEL}">Call</a>
 <button class="menu" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><i></i><i></i><i></i></button>
 </div></header>
 <main>
