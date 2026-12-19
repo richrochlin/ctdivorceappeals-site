@@ -75,7 +75,7 @@ def head(kicker, h1, lead):
 
 
 # ======================= Divorce appeals content =======================
-FEES = {"eval":"$1,500","app_std":"$15,000","app_cx":"$25,000","ae_std":"$12,500","ae_cx":"$20,000"}
+FEES = {"eval":"$1,500","app_std":"$15,000","app_cx":"$20,000","ae_std":"$12,500","ae_cx":"$20,000"}
 
 STEPS = [
  ("Judgment, and the 20-day clock","In most Connecticut family cases you have 20 days from notice of the judgment or order to file an appeal. Certain post-judgment motions filed within that period, such as a motion to reargue, can restart the clock. Miss it and the right to appeal is usually gone."),
