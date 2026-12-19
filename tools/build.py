@@ -1,4 +1,4 @@
-import json, os, sys
+import json, os, sys, datetime
 OUT = sys.argv[1]
 DOMAIN = "https://www.ctdivorceappeals.com"
 NAME = "Rich Rochlin"
@@ -11,6 +11,8 @@ OFFICES_L = [("West Hartford","10 N Main St #3","West Hartford, CT 06107","(860)
  ("Bristol","5 Maple St","Bristol, CT 06010","(860) 847-8537","+18608478537")]
 OFFICES = "".join(f'<p>{n}<br>{a}<br>{c}<br><a href="tel:{t}">{ph}</a></p>' for n,a,c,ph,t in OFFICES_L)
 NAV = [("index.html","Home"),("flat-fee-appeals.html","Flat fees"),
+       ("custody-appeals.html","Custody appeals"),("alimony-property-division-appeals.html","Alimony and property appeals"),
+       ("divorce-appeal-deadline.html","The 20-day deadline"),
        ("ct-divorce-appeal-process.html","The appeal process"),("for-lawyers.html","For family lawyers"),
        ("about.html","About"),("faq.html","FAQ"),("contact.html","Contact")]
 
@@ -39,9 +41,13 @@ def page(fn, title, desc, h1crumb, body, schema=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{canon}">
-<meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/img/hero.jpg">
-<meta name="robots" content="index,follow">
+{"" if fn=="404.html" else f'<link rel="canonical" href="{canon}">'}
+<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME} | Connecticut Divorce Appeals"><meta property="og:locale" content="en_US"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{DOMAIN}/img/share.jpg">
+<meta name="geo.region" content="US-CT">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+{'<link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">' if fn=='index.html' else ''}
+<meta name="robots" content="{"noindex,follow" if fn=="404.html" else "index,follow,max-image-preview:large"}">{'<base href="/">' if fn=="404.html" else ""}
 <meta name="theme-color" content="#0e1b2c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -60,8 +66,8 @@ def page(fn, title, desc, h1crumb, body, schema=None):
 </main>
 <footer><div class="wrap">
 <div><b class="f">{NAME}</b><p>Flat-fee divorce and family appeals in the Connecticut Appellate and Supreme Courts.</p><p>{FIRM}<br><a href="https://www.richrochlinlaw.com/" style="display:inline">richrochlinlaw.com</a></p></div>
-<div><h4>Practice</h4>{"".join(f'<a href="{h}">{t}</a>' for h,t in FOOTNAV[:3])}</div>
-<div><h4>Firm</h4>{"".join(f'<a href="{h}">{t}</a>' for h,t in FOOTNAV[3:])}<a href="tel:{PHONE_TEL}">{PHONE}</a></div>
+<div><h4>Practice</h4>{"".join(f'<a href="{h}">{t}</a>' for h,t in FOOTNAV[:6])}</div>
+<div><h4>Firm</h4>{"".join(f'<a href="{h}">{t}</a>' for h,t in FOOTNAV[6:])}<a href="tel:{PHONE_TEL}">{PHONE}</a></div>
 <div><h4>Offices</h4>{offices}</div>
 <p class="legal">Attorney advertising. This website is general information about Connecticut family appeals and is not legal advice. Appeal deadlines are short and strict; do not rely on this site to calculate yours. Contacting this office does not create an attorney-client relationship. Flat fees are set in a written agreement after review of your case; court filing fees and transcript costs are separate. Prior results do not guarantee a similar outcome. Best Lawyers and Super Lawyers recognitions are awarded by those organizations; see their websites for selection methodology.</p>
 </div></footer>
@@ -99,12 +105,13 @@ def faq_html(items):
     return "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in items)
 faq_schema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
 ADDR = [{"@type":"PostalAddress","streetAddress":a,"addressLocality":c.split(",")[0],"addressRegion":"CT","postalCode":c.split()[-1],"addressCountry":"US"} for n,a,c,ph,t in OFFICES_L]
-org_schema = {"@context":"https://schema.org","@type":"LegalService","name":"Connecticut Divorce Appeals | "+FIRM,"url":DOMAIN+"/","telephone":PHONE_TEL,
+org_schema = {"@context":"https://schema.org","@type":["LegalService","Attorney"],"@id":DOMAIN+"/#firm","name":FIRM,"alternateName":"Connecticut Divorce Appeals","image":DOMAIN+"/img/share.jpg","logo":DOMAIN+"/apple-touch-icon.png","url":DOMAIN+"/","telephone":PHONE_TEL,
   "areaServed":{"@type":"State","name":"Connecticut"},
   "description":"Flat-fee appeals of Connecticut divorce, custody, alimony and family court decisions in the Appellate Court and Supreme Court.",
   "knowsAbout":["Divorce appeals","Family law appeals","Custody appeals","Alimony appeals","Connecticut Appellate Court","Appellate briefs"],
-  "priceRange":"Flat fee","founder":{"@type":"Person","name":NAME},"parentOrganization":{"@type":"LegalService","name":FIRM,"url":"https://www.richrochlinlaw.com/"},"address":ADDR}
-person_schema = {"@context":"https://schema.org","@type":"Person","name":NAME,"jobTitle":"Attorney","worksFor":{"@type":"LegalService","name":FIRM,"url":"https://www.richrochlinlaw.com/"},"sameAs":["https://www.richrochlinlaw.com/attorneys/rich-rochlin/"],
+  "priceRange":"$1,500-$20,000 flat fees","founder":{"@id":DOMAIN+"/#rich"},"employee":{"@id":DOMAIN+"/#rich"},"sameAs":["https://www.richrochlinlaw.com/"],"parentOrganization":{"@type":"LegalService","name":FIRM,"url":"https://www.richrochlinlaw.com/"},"address":ADDR}
+website_schema = {"@context":"https://schema.org","@type":"WebSite","@id":DOMAIN+"/#website","url":DOMAIN+"/","name":"Connecticut Divorce Appeals | Rich Rochlin","publisher":{"@id":DOMAIN+"/#firm"},"inLanguage":"en-US"}
+person_schema = {"@context":"https://schema.org","@type":"Person","@id":DOMAIN+"/#rich","name":NAME,"image":DOMAIN+"/img/rich.jpg","url":DOMAIN+"/about.html","jobTitle":"Attorney","worksFor":{"@type":"LegalService","name":FIRM,"url":"https://www.richrochlinlaw.com/"},"sameAs":["https://www.richrochlinlaw.com/attorneys/rich-rochlin/"],
   "description":"Connecticut divorce trial lawyer with 26 years of practice who handles family appeals for a flat fee.","award":["Connecticut Super Lawyers 2020-2026","The Best Lawyers in America 2027, Family Law"],
   "knowsAbout":["Divorce appeals","Family law","Trial practice"]}
 
@@ -130,12 +137,28 @@ EXTRA = [("Appellate Court filing fee","at cost"),("Transcripts from the court r
 ADDON_TABLE = '<table class="addons">' + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a,b in EXTRA) + '</table>'
 INCL_HTML = '<ul class="checks">' + "".join(f"<li>{x}</li>" for x in INCLUDED) + '</ul>'
 
+# ---------------- Offer schema on flat fee page is added via services list
+def svc(name, price, desc):
+    return {"@type":"Offer","name":name,"price":price.replace("$","").replace(",",""),"priceCurrency":"USD","description":desc}
+fee_schema = {"@context":"https://schema.org","@type":"Service","name":"Flat-fee Connecticut divorce and family appeals","serviceType":"Family law appeal","provider":{"@id":DOMAIN+"/#firm"},"areaServed":{"@type":"State","name":"Connecticut"},
+ "offers":[svc("Appeal evaluation",FEES["eval"],"Written assessment of a family court decision, credited toward the appeal"),
+  svc("Appellant appeal, standard record",FEES["app_std"],"All briefing, motions and oral argument in the Connecticut Appellate Court; costs extra"),
+  svc("Appellant appeal, complex record",FEES["app_cx"],"All briefing, motions and oral argument in the Connecticut Appellate Court; costs extra"),
+  svc("Appellee defense, standard record",FEES["ae_std"],"Appellee brief, motions and oral argument; costs extra"),
+  svc("Appellee defense, complex record",FEES["ae_cx"],"Appellee brief, motions and oral argument; costs extra")]}
+
+def article_schema(fn, headline, desc):
+    return {"@context":"https://schema.org","@type":"Article","headline":headline,"description":desc,"url":DOMAIN+"/"+fn,"image":DOMAIN+"/img/share.jpg",
+     "author":{"@id":DOMAIN+"/#rich"},"publisher":{"@id":DOMAIN+"/#firm"},"datePublished":"2026-12-19","dateModified":datetime.date.today().isoformat(),"inLanguage":"en-US"}
+
+RELATED = lambda here: '<section class="band stone"><div class="wrap"><p class="kicker">Related</p><ul class="checks">' + "".join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV[1:7] if h!=here) + '</ul></div></section>'
+
 # ---------------- Home
 cards = [
- ("flat-fee-appeals.html","Appeals from divorce judgments","Property division, alimony, child support and counsel fee awards, appealed or defended for one flat fee."),
- ("flat-fee-appeals.html","Custody and parenting appeals","Custody, relocation and parenting plan decisions, where the standard of review is demanding and the stakes are highest."),
+ ("alimony-property-division-appeals.html","Appeals from divorce judgments","Property division, alimony, child support and counsel fee awards, appealed or defended for one flat fee."),
+ ("custody-appeals.html","Custody and parenting appeals","Custody, relocation and parenting plan decisions, where the standard of review is demanding and the stakes are highest."),
  ("flat-fee-appeals.html","Post-judgment appeals","Modification, contempt and motion to open decisions, often decided on shorter records and suited to a fixed fee."),
- ("ct-divorce-appeal-process.html","Stays and emergency motions","Many family orders take effect during an appeal. We advise on seeking, opposing or terminating a stay."),
+ ("divorce-appeal-deadline.html","Deadlines, stays and emergency motions","Many family orders take effect during an appeal. We advise on seeking, opposing or terminating a stay."),
  ("flat-fee-appeals.html","Defending your judgment","Your former spouse appealed. A flat-fee appellee brief protects the result you won at trial."),
  ("for-lawyers.html","Appellate counsel for family lawyers","We take the appeal for a flat fee; you keep the client relationship and the trial-level work."),
 ]
@@ -185,9 +208,9 @@ home = f'''<section class="hero"><div class="wrap">
 <div><p class="kicker">Common questions</p>{faq_html(FAQ[:4])}<p style="margin-top:20px"><a class="more" href="faq.html">More questions and answers</a></p></div>
 </div></section>
 {CTA}'''
-page("index.html","Connecticut Divorce Appeals Lawyer | Flat-Fee Family Appeals | Rich Rochlin",
- "Flat-fee appeals of Connecticut divorce, custody and alimony decisions. A divorce trial lawyer handles your Appellate Court appeal for a fixed fee you know up front.",
- "Home", home, [org_schema])
+page("index.html","Connecticut Divorce Appeals Lawyer | Flat-Fee Appeals",
+ "Flat-fee appeals of Connecticut divorce, custody and alimony decisions, handled by a divorce trial lawyer. Know the full fee before you appeal.",
+ "Home", home, [org_schema, website_schema, person_schema])
 
 # ---------------- Flat fees
 ff = head("Flat fees","Flat-fee divorce and family appeals in Connecticut","Know the whole legal fee for your appeal before you decide to file. Every fee is set in a written agreement after we review your decision and the record.") + f'''
@@ -204,9 +227,9 @@ ff = head("Flat fees","Flat-fee divorce and family appeals in Connecticut","Know
 <p class="note" style="margin-top:16px">Also not included unless agreed in writing: trial-court proceedings after remand, and new evidence or hearings.</p></div>
 </div></section>
 {CTA}'''
-page("flat-fee-appeals.html","Flat-Fee Divorce Appeals in Connecticut | Fixed-Price Family Appeals",
- "Fixed-price Connecticut divorce, custody and alimony appeals: one flat fee covers all briefing, motions and oral argument; transcripts and filing fees extra. Fees set in writing up front.",
- "Flat fees", ff)
+page("flat-fee-appeals.html","Flat-Fee Divorce Appeals in Connecticut | Pricing",
+ "Fixed-price Connecticut divorce and custody appeals. One flat fee covers all briefs, motions and oral argument; transcripts and filing fees extra.",
+ "Flat fees", ff, [fee_schema])
 
 # ---------------- Process
 proc = head("The process","How to appeal a divorce decision in Connecticut","A plain-language guide to family appeals in the Connecticut Appellate Court. It describes the usual path under the Practice Book; your deadlines may differ, so call before relying on it.") + f'''
@@ -228,7 +251,7 @@ proc = head("The process","How to appeal a divorce decision in Connecticut","A p
 <p><strong>Settlement.</strong> Many family appeals go to a pre-argument conference, where a judge helps the parties try to resolve the appeal.</p></div>
 </div><div class="wrap"><p class="note" style="margin-top:32px">Sources: Connecticut Practice Book, chapters 60 to 67 (rules of appellate procedure), including sections 61-11, 63-1, 63-4, 66-5 and 67-3.</p></div></section>
 {CTA}'''
-page("ct-divorce-appeal-process.html","How to Appeal a Divorce in Connecticut | Deadlines, Stays and Standards",
+page("ct-divorce-appeal-process.html","How to Appeal a Divorce in Connecticut, Step by Step",
  "How Connecticut divorce and custody appeals work: the 20-day appeal period, stays of family orders, transcripts, briefs, standards of review and oral argument.",
  "The appeal process", proc)
 
@@ -249,7 +272,7 @@ fl = head("For family lawyers","Appellate counsel for Connecticut family lawyers
 <p class="note">Referral fees, where offered, comply with Rule 1.5(e) of the Connecticut Rules of Professional Conduct and require the client's written consent.</p></div>
 </div></section>
 {CTA}'''
-page("for-lawyers.html","Appellate Counsel for Connecticut Family Lawyers | Flat-Fee Divorce Appeals",
+page("for-lawyers.html","Appellate Counsel for Connecticut Family Lawyers",
  "Connecticut family lawyers: refer divorce and custody appeals for a flat fee and keep the client relationship. Appellate counsel from a family trial lawyer.",
  "For family lawyers", fl)
 
@@ -270,15 +293,15 @@ about = head("About","Rich Rochlin","Connecticut divorce trial lawyer. Flat-fee 
 <p><strong>Teaching:</strong> CLE programs for the Connecticut Bar Association</p>
 </div></div></div></section>
 {CTA}'''
-page("about.html","About Rich Rochlin | Connecticut Divorce Trial and Appellate Lawyer",
- "Rich Rochlin is a Connecticut divorce trial lawyer with 26 years of practice who handles family appeals for a flat fee. Best Lawyers 2027, Family Law; Super Lawyers 2020 to 2026.",
+page("about.html","About Rich Rochlin | CT Divorce and Appeals Lawyer",
+ "Rich Rochlin, a Connecticut divorce trial lawyer with 26 years of practice, handles family appeals for a flat fee. Best Lawyers 2027, Family Law.",
  "About", about, [person_schema])
 
 # ---------------- FAQ
 faqp = head("FAQ","Connecticut divorce appeal questions, answered","Straight answers to what people ask after a family court decision goes against them, or when the other side appeals.") + f'''
 <section class="band"><div class="wrap" style="max-width:920px">{faq_html(FAQ)}</div></section>
 {CTA}'''
-page("faq.html","Connecticut Divorce Appeal FAQ | Deadlines, Costs and Chances",
+page("faq.html","Connecticut Divorce Appeal FAQ | Cost, Deadline, Odds",
  "Answers about Connecticut divorce and custody appeals: the 20-day deadline, flat fees, stays, what can be appealed and your chances on appeal.",
  "FAQ", faqp, [faq_schema])
 
@@ -292,12 +315,74 @@ contact = head("Contact","Request a flat-fee appeal evaluation",f"Call {PHONE}, 
 </div><div class="panel"><p class="kicker">Have these ready</p>
 <ul class="checks"><li>The date you received notice of the decision</li><li>The written decision or judgment</li><li>The docket number</li><li>Whether any post-judgment motions were filed</li></ul></div></div>
 <div class="wrap" style="margin-top:72px"><p class="kicker">Offices</p>{OFFICE_CARDS}</div></section>'''
-page("contact.html","Contact a Connecticut Divorce Appeals Lawyer | Flat-Fee Evaluation",
+page("contact.html","Contact a CT Divorce Appeals Lawyer | Evaluation",
  "Request a flat-fee evaluation of your Connecticut divorce, custody or family court decision. Call before the 20-day appeal period runs.",
  "Contact", contact)
 
+
+# ---------------- Custody appeals
+d="Appealing a Connecticut custody or parenting decision: the standard of review, relocation, stays and what a flat-fee custody appeal includes."
+cu = head("Custody appeals","Appealing a custody decision in Connecticut","Custody and parenting orders are among the hardest family decisions to overturn, and among the most important. Here is how the Appellate Court reviews them, and when an appeal makes sense.") + f'''
+<section class="band"><div class="wrap split wide"><div>
+<h2>How the Appellate Court reviews custody orders</h2>
+<p>Under General Statutes section 46b-56, the trial court decides custody and parenting time based on the best interests of the child, weighing the statutory factors. On appeal, the question is not whether the Appellate Court would have decided differently. It is whether the trial court abused its discretion, applied the wrong legal standard, or made findings that the evidence does not support.</p>
+<p>The trial judge saw the parents, the guardian ad litem and the evaluators testify, so the Appellate Court gives great weight to the judge's assessment of credibility. Appeals that succeed usually point to a legal error: the wrong burden of proof, a statutory factor that was ignored, a relocation decision made without the analysis section 46b-56d requires, or a decision that rests on evidence that was not properly before the court.</p>
+<h2 style="margin-top:48px">Issues we review in custody appeals</h2>
+<ul class="checks"><li>Sole versus joint legal custody and final decision-making</li><li>Relocation of a child out of state under section 46b-56d</li><li>Parenting time schedules and restrictions on a parent</li><li>Reliance on a guardian ad litem or custody evaluation</li><li>Due process: notice, the right to present evidence, and findings</li><li>Post-judgment modification of custody</li></ul>
+</div><div class="panel"><p class="kicker">Before you appeal</p><h3>What to know first</h3>
+<p><strong>No automatic stay.</strong> Custody and visitation orders stay in effect during the appeal unless a court orders otherwise.</p>
+<p><strong>20 days.</strong> The appeal period usually runs from notice of the decision. <a href="divorce-appeal-deadline.html">How the deadline works</a>.</p>
+<p><strong>Modification may be faster.</strong> If circumstances have changed since trial, a motion to modify in the trial court can sometimes do more than an appeal.</p>
+<p><strong>Flat fee.</strong> {FEES["app_std"]} for a standard record, including briefs, motions and oral argument. Transcripts and filing fees are extra. <a href="flat-fee-appeals.html">See all fees</a>.</p></div>
+</div></section>
+{RELATED("custody-appeals.html")}
+{CTA}'''
+page("custody-appeals.html","Connecticut Custody Appeals Lawyer | Flat Fee", d, "Custody appeals", cu, [article_schema("custody-appeals.html","Appealing a custody decision in Connecticut",d)])
+
+# ---------------- Alimony and property
+d="Appealing alimony, child support and property division orders in a Connecticut divorce: the statutory factors, the mosaic doctrine and flat-fee appeals."
+ap = head("Alimony and property appeals","Appealing alimony and property division in Connecticut","Most divorce appeals are about money: how the marital estate was divided, how much alimony was ordered and for how long, and whether counsel fees were awarded. These orders get deference, but they must follow the statutes and the evidence.") + f'''
+<section class="band"><div class="wrap split wide"><div>
+<h2>What the trial court has to get right</h2>
+<p>Property division is governed by General Statutes section 46b-81, alimony by section 46b-82, child support by the Child Support Guidelines, and counsel fees by section 46b-62. Each requires the court to consider specific factors and to base its orders on the evidence, including the parties' financial affidavits and any valuation testimony.</p>
+<p>The Appellate Court reviews these orders for abuse of discretion, and makes every reasonable presumption in favor of the trial court. Appeals succeed where the court miscalculated income, valued an asset with no evidence to support the number, treated property as marital or separate in error, ordered alimony that is not modifiable or not time-limited without explaining why, or deviated from the child support guidelines without the required findings.</p>
+<h2 style="margin-top:48px">The mosaic doctrine</h2>
+<p>Connecticut courts treat the financial orders in a divorce as a mosaic: each piece depends on the others. When one financial order is reversed, the Appellate Court often sends all the financial orders back for a new hearing. That can help an appellant, and it is a real risk to consider before appealing a single order.</p>
+</div><div class="panel"><p class="kicker">Common issues</p><h3>Financial orders we appeal and defend</h3>
+<ul class="checks"><li>Business, pension and real estate valuations</li><li>Earning capacity and imputed income</li><li>Alimony amount, duration and modifiability</li><li>Classification of inherited or premarital property</li><li>Child support deviations and arrearages</li><li>Counsel fee awards</li><li>Post-judgment modification and contempt rulings</li></ul>
+<p class="note" style="margin-top:16px">Flat fee for the whole appeal, including briefs, motions and argument. Transcripts and filing fees are extra. <a href="flat-fee-appeals.html">See the fees</a>.</p></div>
+</div></section>
+{RELATED("alimony-property-division-appeals.html")}
+{CTA}'''
+page("alimony-property-division-appeals.html","Alimony and Property Division Appeals in CT", d, "Alimony and property appeals", ap, [article_schema("alimony-property-division-appeals.html","Appealing alimony and property division in Connecticut",d)])
+
+# ---------------- Deadline
+d="The deadline to appeal a Connecticut divorce judgment is usually 20 days. How it is counted, which motions restart it, extensions, and stays of family orders."
+dl = head("The 20-day deadline","How long do you have to appeal a divorce in Connecticut?","Usually 20 days. Miss it and the right to appeal is usually lost. Here is how the clock works and what can change it. Do not rely on this page to calculate your own deadline: call.") + f'''
+<section class="band"><div class="wrap split wide"><div>
+<h2>The basic rule</h2>
+<p>Under Practice Book section 63-1, an appeal must generally be filed within 20 days of the date notice of the judgment or decision is given. In most family cases that is the date the court issues notice of its written memorandum of decision, or the date the decision is announced in court.</p>
+<h2 style="margin-top:40px">Motions that can start a new appeal period</h2>
+<p>If, within the appeal period, a party files a motion that would make the judgment ineffective if granted, such as a motion to reargue, to open or set aside the judgment, or for a new trial, a new 20-day appeal period generally begins when notice of the decision on that motion is given. A motion for articulation does not have that effect. The rules have exceptions and timing traps, which is why the deadline should be calculated by a lawyer.</p>
+<h2 style="margin-top:40px">Extensions</h2>
+<p>Under Practice Book section 66-1, the trial court may extend the time to appeal for good cause, generally by no more than 20 days, but only if the motion is filed before the appeal period expires.</p>
+<h2 style="margin-top:40px">Stays during the appeal</h2>
+<p>Filing an appeal usually stays enforcement of a judgment, but Practice Book section 61-11 provides that in family matters there is no automatic stay of orders for periodic alimony, support, custody or visitation. Those orders remain in effect unless the court orders otherwise. Either side can ask the court to change the stay.</p>
+</div><div class="panel"><p class="kicker">Got a decision?</p><h3>Do these today</h3>
+<ul class="checks"><li>Write down the date notice of the decision was issued</li><li>Get a copy of the full written decision</li><li>Do not let a post-judgment motion run past the deadline</li><li>Call for a flat-fee evaluation, {FEES["eval"]}, credited toward the appeal</li></ul>
+<p style="margin-top:20px"><a class="btn" href="tel:{PHONE_TEL}">Call {PHONE}</a></p></div>
+</div></section>
+{RELATED("divorce-appeal-deadline.html")}
+{CTA}'''
+page("divorce-appeal-deadline.html","Deadline to Appeal a Divorce in Connecticut (20 Days)", d, "The 20-day deadline", dl, [article_schema("divorce-appeal-deadline.html","How long do you have to appeal a divorce in Connecticut?",d)])
+
+# ---------------- 404
+nf = head("Page not found","That page is not here","The page may have moved. Try one of these instead.") + f'''
+<section class="band"><div class="wrap"><ul class="checks" style="max-width:560px">{"".join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV)}</ul></div></section>'''
+page("404.html","Page not found | Rich Rochlin","The page you were looking for could not be found.","Page not found", nf)
+
 urls = [DOMAIN+"/"] + [DOMAIN+"/"+h for h,_ in NAV[1:]]
-open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)+"</urlset>\n")
+open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n" for u in urls)+"</urlset>\n")
 open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 open(os.path.join(OUT,"CNAME"),"w").write("www.ctdivorceappeals.com\n")
 print("ok")
