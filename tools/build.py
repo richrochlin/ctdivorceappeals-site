@@ -44,7 +44,7 @@ def page(fn, title, desc, h1crumb, body, schema=None):
 {"" if fn=="404.html" else f'<link rel="canonical" href="{canon}">'}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME} | Connecticut Divorce Appeals"><meta property="og:locale" content="en_US"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{DOMAIN}/img/share.jpg">
-<meta name="geo.region" content="US-CT">
+<meta name="geo.region" content="US-CT">{'<meta name="google-site-verification" content="IVRf3x62OZeZtcyi7PXLCuPjO0CvjyJGMiXOwqUK5lg">' if fn=='index.html' else ''}
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 {'<link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">' if fn=='index.html' else ''}
 <meta name="robots" content="{"noindex,follow" if fn=="404.html" else "index,follow,max-image-preview:large"}">{'<base href="/">' if fn=="404.html" else ""}
