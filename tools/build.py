@@ -87,7 +87,7 @@ steps_html = '<ol class="steps">' + "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" f
 
 FAQ = [
  ("How long do I have to appeal a divorce judgment in Connecticut?","Generally 20 days from the date notice of the judgment or decision is given, under Practice Book section 63-1. Some motions filed within that period can create a new appeal period, and some cannot. Because the deadline is jurisdictional in practice and the exceptions are technical, call as soon as you receive the decision."),
- ("What does the flat fee include?","For an appellant, the flat fee covers the appeal from filing through decision in the Appellate Court: the appeal form, docketing statement, preliminary statement of issues, transcript order, the brief and appendix, a reply brief, the pre-argument conference and oral argument. Court filing fees, transcript costs and any Supreme Court proceedings are separate, and every term is set out in a written fee agreement before work begins."),
+ ("What does the flat fee include?","All of the legal work in the Appellate Court, start to finish: the appeal filing, docketing statement and preliminary statement of issues, the transcript order, every brief including the reply brief, responses to the other side's motions, motions for articulation, stays and review, the pre-argument conference and oral argument. Out-of-pocket costs are extra: the court filing fee, transcripts from the court reporter and similar charges, which you pay at cost. Every term is set out in a written fee agreement before work begins."),
  ("Why flat fees for appeals?","Because an appeal is a defined project with a known path. Once the record is closed, the work can be scoped in advance, so you can know the full legal fee before you decide whether to appeal. Rich uses modern research and drafting technology to work efficiently, and a flat fee means that efficiency lowers your cost instead of being billed by the hour. Every argument and every citation is checked and signed by Rich."),
  ("Can I win an appeal of a divorce or custody decision?","Sometimes, but most family appeals are hard. Trial judges have broad discretion in alimony, property division and custody, and the Appellate Court reverses only for legal error or a clear abuse of that discretion. That is why we start with a flat-fee evaluation: you get a candid written assessment of whether there is an issue worth appealing before you commit to the full fee."),
  ("Does filing an appeal stop the orders from taking effect?","Not all of them. In family cases there is no automatic stay of orders for periodic alimony, support, custody or visitation, so those orders stay in effect during the appeal unless a court orders otherwise. Other orders, such as some property orders, may be stayed. Whether to seek or oppose a stay is one of the first decisions in any family appeal."),
@@ -121,12 +121,14 @@ FEE_CARDS = f'''<div class="fees">
 <p>A candid written assessment of your decision and the record: the issues worth raising, the standard of review, your odds, and the deadlines that apply.</p>
 <ul><li>Fully credited if you hire us for the appeal</li><li>Delivered before your appeal deadline</li><li>Includes advice on stays and post-judgment motions</li></ul></article>
 <article><p class="kicker">You lost at trial</p><h3>Appellant appeal</h3><p class="price">{FEES["app_std"]}<small>standard record</small></p><p class="price" style="font-size:1.7rem">{FEES["app_cx"]}<small>complex record</small></p>
-<ul><li>Appeal filing, docketing statement and preliminary statement of issues</li><li>Transcript order and record review</li><li>Brief, appendix and reply brief</li><li>Pre-argument conference and oral argument</li></ul></article>
+<ul><li>Appeal filing and all docketing papers</li><li>Every brief, including the reply brief</li><li>Responses to the other side's motions</li><li>Articulation, stay and review motions</li><li>Oral argument in the Appellate Court</li></ul></article>
 <article><p class="kicker">You won at trial</p><h3>Appellee defense</h3><p class="price">{FEES["ae_std"]}<small>standard record</small></p><p class="price" style="font-size:1.7rem">{FEES["ae_cx"]}<small>complex record</small></p>
-<ul><li>Review of the appellant's filings and the record</li><li>Responsive brief and appendix</li><li>Pre-argument conference and oral argument</li><li>Advice on cross-appeals and stays</li></ul></article>
+<ul><li>Review of the appellant's filings and the record</li><li>Appellee's brief and appendix</li><li>Responses to the other side's motions</li><li>Stay and articulation motions</li><li>Oral argument in the Appellate Court</li></ul></article>
 </div>'''
-ADDONS = [("Motion for articulation or rectification","$2,500"),("Motion for stay, or to terminate a stay","$3,500"),("Motion for review in the Appellate Court","$3,500"),("Petition for certification to the Connecticut Supreme Court, or opposition","$5,000"),("Supreme Court appeal after certification","Quoted separately")]
-ADDON_TABLE = '<table class="addons">' + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a,b in ADDONS) + '</table>'
+INCLUDED = ["Appeal filing, docketing statement and preliminary statement of issues","Transcript order and full record review","Principal brief and appendix, and the reply brief","Responses to every motion the other side files","Motions for articulation, stays and review","Pre-argument conference","Oral argument in the Appellate Court"]
+EXTRA = [("Appellate Court filing fee","at cost"),("Transcripts from the court reporter","at cost"),("Other court charges, such as copies of exhibits","at cost"),("Petition for certification to the Connecticut Supreme Court","$5,000 flat"),("Supreme Court appeal after certification","Quoted separately")]
+ADDON_TABLE = '<table class="addons">' + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a,b in EXTRA) + '</table>'
+INCL_HTML = '<ul class="checks">' + "".join(f"<li>{x}</li>" for x in INCLUDED) + '</ul>'
 
 # ---------------- Home
 cards = [
@@ -167,9 +169,9 @@ home = f'''<section class="hero"><div class="wrap">
 </div></section>
 <section class="band"><div class="wrap">
 <div class="split center"><div><p class="kicker">Flat fees</p><h2>One price, set before you commit</h2></div>
-<p class="lead">Hourly appeals can run far past the first estimate. Ours are priced as a project, in a written agreement, after we review your case. <a href="flat-fee-appeals.html">How the flat fee works</a>.</p></div>
+<p class="lead">Hourly appeals can run far past the first estimate. We work quickly and efficiently, so we can price yours as a project, in a written agreement, after we review your case. <a href="flat-fee-appeals.html">How the flat fee works</a>.</p></div>
 {FEE_CARDS}
-<p class="note" style="margin-top:20px">Court filing fees and transcript costs are separate. The complexity tier is set in writing after the evaluation, based on the length of the record and the issues.</p>
+<p class="note" style="margin-top:20px"><strong>One flat fee covers all the briefing, motions and responses, and the argument.</strong> Out-of-pocket costs such as the court filing fee and transcripts are extra, at cost. The complexity tier is set in writing after the evaluation, based on the length of the record and the issues.</p>
 </div></section>
 <section class="band dark"><div class="wrap">
 <div class="split center"><div><p class="kicker">The process</p><h2>How a Connecticut family appeal moves</h2></div>
@@ -195,13 +197,15 @@ ff = head("Flat fees","Flat-fee divorce and family appeals in Connecticut","Know
 <p><strong>Start with an evaluation.</strong> We read the decision, the key filings and the parts of the record that matter, and give you a written assessment of the issues, the standard of review and your realistic odds. If you go forward with us, the evaluation fee is credited toward the appeal.</p>
 <p><strong>The tier is set in writing.</strong> A standard record is a typical divorce or post-judgment case with a trial of a few days. A complex record involves a longer trial, business or pension valuations, or several independent issues. We tell you which applies before you sign.</p>
 <p><strong>You pay by milestone.</strong> A portion is due when the appeal is filed, a portion when the brief is filed, and the balance before oral argument. If the appeal ends early, for example by settlement at the pre-argument conference, you do not pay for stages that were not reached.</p>
-<p><strong>Costs are separate.</strong> The Appellate Court filing fee and the court reporter's charges for transcripts are paid directly and are not part of the legal fee.</p>
-</div><div class="panel"><p class="kicker">Optional, also flat</p><h3>Additional motions</h3>{ADDON_TABLE}
-<p class="note" style="margin-top:16px">Not included unless agreed in writing: trial-court proceedings after remand, new evidence or hearings, and Supreme Court briefing after certification.</p></div>
+<p><strong>Why we can do it.</strong> We work quickly and efficiently, using modern research and drafting technology under Rich's direct review. That lets us quote one price for the whole appeal instead of billing every hour.</p>
+<h3 style="margin-top:40px">Included in the flat fee</h3>{INCL_HTML}
+</div><div class="panel"><p class="kicker">Not in the flat fee</p><h3>Costs and extras</h3>
+<p>Transcripts, the filing fee and other court charges are <strong>extra</strong>. You pay them at cost, directly or through our office, with no markup.</p>{ADDON_TABLE}
+<p class="note" style="margin-top:16px">Also not included unless agreed in writing: trial-court proceedings after remand, and new evidence or hearings.</p></div>
 </div></section>
 {CTA}'''
 page("flat-fee-appeals.html","Flat-Fee Divorce Appeals in Connecticut | Fixed-Price Family Appeals",
- "Fixed-price Connecticut divorce, custody and alimony appeals: flat-fee evaluation, appellant and appellee packages, and flat-fee motions. Fees set in writing up front.",
+ "Fixed-price Connecticut divorce, custody and alimony appeals: one flat fee covers all briefing, motions and oral argument; transcripts and filing fees extra. Fees set in writing up front.",
  "Flat fees", ff)
 
 # ---------------- Process
