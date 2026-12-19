@@ -280,7 +280,7 @@ page("for-lawyers.html","Appellate Counsel for Connecticut Family Lawyers",
 # ---------------- About
 about = head("About","Rich Rochlin","Connecticut divorce trial lawyer. Flat-fee appellate counsel for family cases.") + f'''
 <section class="band"><div class="wrap split wide"><div>
-<p>Rich Rochlin has practiced law in Connecticut for 26 years. He began in large-firm practice at Bingham McCutchen and Dechert and became a partner at Shipman &amp; Goodwin. He then founded Rich Rochlin Law Group, where he handles contested divorce and custody cases, complex civil litigation and business disputes.</p>
+<p>Rich Rochlin has practiced law in Connecticut for 26 years. He began in large-firm practice at Bingham McCutchen and Dechert and became a partner at Shipman &amp; Goodwin. He then founded Rich Rochlin Law Group, where he handles contested divorce and custody cases, complex civil litigation and business disputes. His <a href="https://www.richrochlinlaw.com/attorneys/rich-rochlin/">full attorney biography</a> is on the firm's website.</p>
 <p>His appellate practice grows out of that trial work. He has been appointed a special master by the Hartford Superior Court, Family Division, has taught continuing legal education programs for the Connecticut Bar Association, and served six years on the Middlesex judicial district grievance panel.</p>
 <blockquote>A good appeal starts with an honest answer to one question: is there an error in this record that matters?</blockquote>
 <p>He offers appeals at flat fees because he believes clients should know what an appeal will cost before they decide to take one, and because modern tools let a careful lawyer do excellent appellate work efficiently.</p>
@@ -333,7 +333,7 @@ cu = head("Custody appeals","Appealing a custody decision in Connecticut","Custo
 </div><div class="panel"><p class="kicker">Before you appeal</p><h3>What to know first</h3>
 <p><strong>No automatic stay.</strong> Custody and visitation orders stay in effect during the appeal unless a court orders otherwise.</p>
 <p><strong>20 days.</strong> The appeal period usually runs from notice of the decision. <a href="divorce-appeal-deadline.html">How the deadline works</a>.</p>
-<p><strong>Modification may be faster.</strong> If circumstances have changed since trial, a motion to modify in the trial court can sometimes do more than an appeal.</p>
+<p><strong>Modification may be faster.</strong> If circumstances have changed since trial, a motion to modify in the trial court can sometimes do more than an appeal. The firm explains <a href="https://www.richrochlinlaw.com/faqs/how-can-you-change-the-conditions-of-a-judgment-in-connecticut/">how to change the terms of a Connecticut judgment</a>.</p>
 <p><strong>Flat fee.</strong> {FEES["app_std"]} for a standard record, including briefs, motions and oral argument. Transcripts and filing fees are extra. <a href="flat-fee-appeals.html">See all fees</a>.</p></div>
 </div></section>
 {RELATED("custody-appeals.html")}
