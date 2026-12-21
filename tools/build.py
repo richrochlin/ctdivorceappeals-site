@@ -169,7 +169,7 @@ meet_left = PORTRAIT or '<div class="panel"><p><strong>26 years</strong> in prac
 home = f'''<section class="hero"><div class="wrap">
 <p class="kicker">Connecticut divorce and family appeals</p>
 <h1>Appeal your divorce decision for a flat fee you know up front.</h1>
-<p class="lead">Rich Rochlin is a Connecticut divorce trial lawyer who handles family appeals in the Appellate and Supreme Courts for a fixed price. You know the full legal fee before you decide whether to appeal.</p>
+<p class="lead">Rich Rochlin is a Connecticut divorce trial lawyer who handles family appeals in the Appellate and Supreme Courts for a fixed price. You know what the full appeal will cost you before deciding to proceed.</p>
 <div class="cta"><a class="btn" href="contact.html">Request an appeal evaluation</a><a class="btn ghost" href="flat-fee-appeals.html">See the flat fees</a></div>
 </div></section>
 <section class="creds"><div class="wrap">
