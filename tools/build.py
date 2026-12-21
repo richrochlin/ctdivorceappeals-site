@@ -20,6 +20,10 @@ import hashlib
 CSSV = hashlib.md5(open(os.path.join(OUT,'style.css'),'rb').read()).hexdigest()[:8]
 FOOTNAV = NAV[1:]
 TOPNAV = [("flat-fee-appeals.html","Flat Fees"),("ct-divorce-appeal-process.html","The Process"),("for-lawyers.html","For Lawyers"),("about.html","About"),("faq.html","FAQ")]
+FONTS_URL = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap"
+FONT_LINK = f'<link href="{FONTS_URL}" rel="stylesheet">'
+# Home page loads fonts without blocking first paint (kept from the live site)
+FONT_LINK_ASYNC = f'<link href="{FONTS_URL}" rel="stylesheet" media="print" onload="this.media=\'all\'">\n  <noscript>{FONT_LINK}</noscript>'
 def page(fn, title, desc, h1crumb, body, schema=None):
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{t}</a>' for h,t in TOPNAV)
     canon = DOMAIN + "/" + ("" if fn=="index.html" else fn)
@@ -50,7 +54,7 @@ def page(fn, title, desc, h1crumb, body, schema=None):
 <meta name="robots" content="{"noindex,follow" if fn=="404.html" else "index,follow,max-image-preview:large"}">{'<base href="/">' if fn=="404.html" else ""}
 <meta name="theme-color" content="#0e1b2c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+{FONT_LINK if fn!="index.html" else FONT_LINK_ASYNC}
 <link rel="stylesheet" href="style.css?v={CSSV}">
 {ldtags}
 </head>
@@ -82,7 +86,7 @@ def head(kicker, h1, lead):
 
 
 # ======================= Divorce appeals content =======================
-FEES = {"eval":"$1,500","app_std":"$15,000","app_cx":"$20,000","ae_std":"$12,500","ae_cx":"$17,500"}
+FEES = {"eval":"$990","app_std":"$14,950","app_cx":"$19,950","ae_std":"$12,450","ae_cx":"$17,450"}
 
 STEPS = [
  ("Judgment, and the 20-day clock","In most Connecticut family cases you have 20 days from notice of the judgment or order to file an appeal. Certain post-judgment motions filed within that period, such as a motion to reargue, can restart the clock. Miss it and the right to appeal is usually gone."),
@@ -110,7 +114,7 @@ org_schema = {"@context":"https://schema.org","@type":["LegalService","Attorney"
   "areaServed":{"@type":"State","name":"Connecticut"},
   "description":"Flat-fee appeals of Connecticut divorce, custody, alimony and family court decisions in the Appellate Court and Supreme Court.",
   "knowsAbout":["Divorce appeals","Family law appeals","Custody appeals","Alimony appeals","Connecticut Appellate Court","Appellate briefs"],
-  "priceRange":"$1,500-$20,000 flat fees","founder":{"@id":DOMAIN+"/#rich"},"employee":{"@id":DOMAIN+"/#rich"},"sameAs":["https://www.richrochlinlaw.com/"],"parentOrganization":{"@type":"LegalService","name":FIRM,"url":"https://www.richrochlinlaw.com/"},"address":ADDR}
+  "priceRange":"$990-$19,950 flat fees","founder":{"@id":DOMAIN+"/#rich"},"employee":{"@id":DOMAIN+"/#rich"},"sameAs":["https://www.richrochlinlaw.com/"],"parentOrganization":{"@type":"LegalService","name":FIRM,"url":"https://www.richrochlinlaw.com/"},"address":ADDR}
 website_schema = {"@context":"https://schema.org","@type":"WebSite","@id":DOMAIN+"/#website","url":DOMAIN+"/","name":"Connecticut Divorce Appeals | Rich Rochlin","publisher":{"@id":DOMAIN+"/#firm"},"inLanguage":"en-US"}
 person_schema = {"@context":"https://schema.org","@type":"Person","@id":DOMAIN+"/#rich","name":NAME,"image":DOMAIN+"/img/rich.jpg","url":DOMAIN+"/about.html","jobTitle":"Attorney","worksFor":{"@type":"LegalService","name":FIRM,"url":"https://www.richrochlinlaw.com/"},"sameAs":["https://www.richrochlinlaw.com/attorneys/rich-rochlin/"],
   "description":"Connecticut divorce trial lawyer with 26 years of practice who handles family appeals for a flat fee.","award":["Connecticut Super Lawyers 2020-2026","The Best Lawyers in America 2027, Family Law"],
@@ -134,7 +138,7 @@ FEE_CARDS = f'''<div class="fees">
 <ul><li>Review of the appellant's filings and the record</li><li>Appellee's brief and appendix</li><li>Responses to the other side's motions</li><li>Stay and articulation motions</li><li>Oral argument in the Appellate Court</li></ul></article>
 </div>'''
 INCLUDED = ["Appeal filing, docketing statement and preliminary statement of issues","Transcript order and full record review","Principal brief and appendix, and the reply brief","Responses to every motion the other side files","Motions for articulation, stays and review","Pre-argument conference","Oral argument in the Appellate Court"]
-EXTRA = [("Appellate Court filing fee","at cost"),("Transcripts from the court reporter","at cost"),("Other court charges, such as copies of exhibits","at cost"),("Petition for certification to the Connecticut Supreme Court","$5,000 flat"),("Supreme Court appeal after certification","Quoted separately")]
+EXTRA = [("Appellate Court filing fee","at cost"),("Transcripts from the court reporter","at cost"),("Other court charges, such as copies of exhibits","at cost"),("Petition for certification to the Connecticut Supreme Court","$4,950 flat"),("Supreme Court appeal after certification","Quoted separately")]
 ADDON_TABLE = '<table class="addons">' + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a,b in EXTRA) + '</table>'
 INCL_HTML = '<ul class="checks">' + "".join(f"<li>{x}</li>" for x in INCLUDED) + '</ul>'
 
