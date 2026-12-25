@@ -1,0 +1,28 @@
+/* Landing pages: one visitor, one problem, one action. Loaded only by pages built with landing=True. */
+.lp .top .brand{margin-right:auto}
+.lp-hero{background:var(--paper);border-bottom:1px solid var(--line)}
+.lp-hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(40px,6vw,84px);padding-bottom:clamp(44px,6vw,84px)}
+.lp-hero h1{font-size:clamp(36px,4.8vw,60px);max-width:17ch;color:var(--ink)}
+.lp-hero .lead{color:var(--ink);max-width:54ch}
+.lp-act{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.lp-act+.note{margin-top:16px}
+.lp .btn.line{box-shadow:none}
+.lp-clock{background:var(--navy);color:#fff;padding:clamp(26px,3vw,40px)}
+.lp-clock b{display:block;font:600 clamp(60px,8vw,104px)/.95 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.02em}
+.lp-clock .unit{font:600 22px/1.3 var(--serif);margin:8px 0 18px}
+.lp-clock p{color:#dfe2e6;margin:0 0 12px}
+.lp-clock p:last-child{margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.22);font-size:15px}
+.lp .band{padding:clamp(48px,6vw,88px) 0}
+.lp h2{font-size:clamp(28px,3.2vw,42px)}
+.paths{list-style:none;margin:32px 0 0;padding:0;border-top:2px solid var(--ink)}
+.paths li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:26px 0;border-bottom:1px solid var(--line)}
+.paths h3{margin:0;font-size:23px}
+.paths p{margin:0;font-size:16.5px}
+.paths .when{font-weight:600}
+.paths .cite{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:4px}
+.paths li.main{background:var(--stone);margin:0 -20px;padding-left:20px;padding-right:20px}
+.lp-foot .wrap{display:block;padding-top:44px}
+.lp-foot .legal{margin-top:20px}
+.lp-foot a{display:inline;white-space:nowrap}
+@media(max-width:860px){.lp-hero .wrap,.paths li{grid-template-columns:minmax(0,1fr)}.paths li{gap:10px}}
+@media(max-width:480px){.lp-act .btn{width:100%;justify-content:center}}

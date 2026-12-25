@@ -16,15 +16,20 @@ NAV = [("index.html","Home"),("flat-fee-appeals.html","Flat fees"),
        ("ct-divorce-appeal-process.html","The appeal process"),("for-lawyers.html","For family lawyers"),
        ("about.html","About"),("faq.html","FAQ"),("contact.html","Contact")]
 
+# Landing pages: in the sitemap, not in the menus
+LANDING = [("lost-divorce-trial.html","Lost your divorce trial")]
+
 import hashlib
 CSSV = hashlib.md5(open(os.path.join(OUT,'style.css'),'rb').read()).hexdigest()[:8]
+LANDING_CSS = '\n<link rel="stylesheet" href="landing.css?v=' + hashlib.md5(open(os.path.join(OUT,'landing.css'),'rb').read()).hexdigest()[:8] + '">'
 FOOTNAV = NAV[1:]
 TOPNAV = [("flat-fee-appeals.html","Flat Fees"),("ct-divorce-appeal-process.html","The Process"),("for-lawyers.html","For Lawyers"),("about.html","About"),("faq.html","FAQ")]
 FONTS_URL = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap"
 FONT_LINK = f'<link href="{FONTS_URL}" rel="stylesheet">'
 # Home page loads fonts without blocking first paint (kept from the live site)
 FONT_LINK_ASYNC = f'<link href="{FONTS_URL}" rel="stylesheet" media="print" onload="this.media=\'all\'">\n  <noscript>{FONT_LINK}</noscript>'
-def page(fn, title, desc, h1crumb, body, schema=None):
+def page(fn, title, desc, h1crumb, body, schema=None, landing=False):
+    # landing=True: no site menu and a short footer, so the page asks for one thing
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{t}</a>' for h,t in TOPNAV)
     canon = DOMAIN + "/" + ("" if fn=="index.html" else fn)
     crumbs = ""
@@ -38,6 +43,17 @@ def page(fn, title, desc, h1crumb, body, schema=None):
     ldtags = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in ld)
     body = body.replace("{CRUMBS}", crumbs)
     offices = "".join(f'<p>{n}<br>{a}<br>{c}<br><a href="tel:{t}" style="display:inline">{ph}</a></p>' for n,a,c,ph,t in OFFICES_L)
+    legal = f'''<p class="legal">Attorney advertising. This website is general information about Connecticut family appeals and is not legal advice. Appeal deadlines are short and strict; do not rely on this site to calculate yours. Contacting this office does not create an attorney-client relationship. Flat fees are set in a written agreement after review of your case; court filing fees and transcript costs are separate. Prior results do not guarantee a similar outcome. Best Lawyers and Super Lawyers recognitions are awarded by those organizations; see their websites for selection methodology.</p>'''
+    menu_nav = f'''<nav class="main" id="mainnav" aria-label="Main">{nav}<a class="navcta" href="contact.html">Consultation</a></nav>''' if not landing else ""
+    menu_btn = '''<button class="menu" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><i></i><i></i><i></i></button>''' if not landing else ""
+    menu_js = '''<script>(()=>{const h=document.getElementById('top'),b=h.querySelector('.menu');b.addEventListener('click',()=>{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)});})();</script>''' if not landing else ""
+    footer = f'''<footer><div class="wrap">
+<div><b class="f">{NAME}</b><p>Flat-fee divorce and family appeals in the Connecticut Appellate and Supreme Courts.</p><p>{FIRM}<br><a href="https://www.richrochlinlaw.com/" style="display:inline">richrochlinlaw.com</a></p></div>
+<div><h4>Practice</h4>{"".join(f'<a href="{h}">{t}</a>' for h,t in FOOTNAV[:6])}</div>
+<div><h4>Firm</h4>{"".join(f'<a href="{h}">{t}</a>' for h,t in FOOTNAV[6:])}<a href="tel:{PHONE_TEL}">{PHONE}</a></div>
+<div><h4>Offices</h4>{offices}</div>
+{legal}
+</div></footer>''' if not landing else f'''<footer class="lp-foot"><div class="wrap"><p>{FIRM}, 10 N Main St #3, West Hartford, CT 06107. <a href="tel:{PHONE_TEL}">{PHONE}</a></p><p><a href="index.html">{DOMAIN.replace("https://www.","")}</a></p>{legal}</div></footer>'''
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,28 +71,22 @@ def page(fn, title, desc, h1crumb, body, schema=None):
 <meta name="theme-color" content="#0e1b2c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {FONT_LINK if fn!="index.html" else FONT_LINK_ASYNC}
-<link rel="stylesheet" href="style.css?v={CSSV}">
+<link rel="stylesheet" href="style.css?v={CSSV}">{LANDING_CSS if landing else ""}
 {ldtags}
 </head>
-<body>
+<body{' class="lp"' if landing else ''}>
 <header class="top" id="top"><div class="wrap">
 <a class="brand" href="index.html"><b>{NAME}</b><small>Connecticut Divorce Appeals</small></a>
-<nav class="main" id="mainnav" aria-label="Main">{nav}<a class="navcta" href="contact.html">Consultation</a></nav>
+{menu_nav}
 <a class="phone" href="tel:{PHONE_TEL}"><small>20-day deadline? Call</small>{PHONE}</a>
 <a class="mcall" href="tel:{PHONE_TEL}">Call</a>
-<button class="menu" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><i></i><i></i><i></i></button>
+{menu_btn}
 </div></header>
 <main>
 {body}
 </main>
-<footer><div class="wrap">
-<div><b class="f">{NAME}</b><p>Flat-fee divorce and family appeals in the Connecticut Appellate and Supreme Courts.</p><p>{FIRM}<br><a href="https://www.richrochlinlaw.com/" style="display:inline">richrochlinlaw.com</a></p></div>
-<div><h4>Practice</h4>{"".join(f'<a href="{h}">{t}</a>' for h,t in FOOTNAV[:6])}</div>
-<div><h4>Firm</h4>{"".join(f'<a href="{h}">{t}</a>' for h,t in FOOTNAV[6:])}<a href="tel:{PHONE_TEL}">{PHONE}</a></div>
-<div><h4>Offices</h4>{offices}</div>
-<p class="legal">Attorney advertising. This website is general information about Connecticut family appeals and is not legal advice. Appeal deadlines are short and strict; do not rely on this site to calculate yours. Contacting this office does not create an attorney-client relationship. Flat fees are set in a written agreement after review of your case; court filing fees and transcript costs are separate. Prior results do not guarantee a similar outcome. Best Lawyers and Super Lawyers recognitions are awarded by those organizations; see their websites for selection methodology.</p>
-</div></footer>
-<script>(()=>{{const h=document.getElementById('top'),b=h.querySelector('.menu');b.addEventListener('click',()=>{{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)}});}})();</script>
+{footer}
+{menu_js}
 <script>(function (w,d,s,v,odl){{(w[v]=w[v]||{{}})['odl']=odl;;
 var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;
 j.src='https://intaker.azureedge.net/widget/chat.min.js';
@@ -399,12 +409,71 @@ dl = head("The 20-day deadline","How long do you have to appeal a divorce in Con
 {CTA}'''
 page("divorce-appeal-deadline.html","Deadline to Appeal a Divorce in Connecticut (20 Days)", d, "The 20-day deadline", dl, [article_schema("divorce-appeal-deadline.html","How long do you have to appeal a divorce in Connecticut?",d)])
 
+# ---------------- Landing page: just lost a divorce trial
+# Compares the options after a loss and gets the reader on the phone. Deadline detail stays on
+# divorce-appeal-deadline.html and fee detail on flat-fee-appeals.html; link to them rather than repeating them here.
+PB = "https://www.jud.ct.gov/Publications/PracticeBook/PB.pdf#page="
+OPTIONS = [
+ ("Appeal","Ask the Connecticut Appellate Court to review the decision for legal error, findings the evidence does not support, or an abuse of discretion.","Usually 20 days from the date notice of the decision is given.","Practice Book 63-1 (a)"),
+ ("Ask the same judge to reconsider","A motion to reargue points the trial judge to something the decision missed or got wrong.","File it within the appeal period. A timely motion that seeks to change the judgment generally starts a new 20 days once it is decided.","Practice Book 11-11 and 63-1 (c)"),
+ ("Ask to open the judgment","A motion to open asks the trial court to set the judgment aside. It needs a real reason, not just disagreement with the result.","Generally four months from the date notice was sent. Filed after the appeal period, it does not start a new period to appeal the original decision.","Practice Book 17-4 (a) and 63-1 (c)"),
+ ("Modify the orders later","If circumstances change substantially, the court may be able to change alimony or child support, unless the judgment rules it out. Custody and parenting orders can also be modified. The property division cannot be modified this way.","No 20-day limit, but it does not correct a mistake in the original decision.","General Statutes 46b-56 and 46b-86"),
+]
+options_html = '<ul class="paths">' + "".join(f'<li{" class=\"main\"" if i==0 else ""}><h3>{a}</h3><p>{b}</p><p class="when">{c}<span class="cite">{d}</span></p></li>' for i,(a,b,c,d) in enumerate(OPTIONS)) + '</ul>'
+LP_FAQ = [
+ ("The judge believed my ex and not me. Can I appeal that?","That alone is rarely enough. The trial judge decides who is believable, and the Appellate Court sets aside findings of fact only when they are clearly erroneous (Practice Book 60-5). A stronger appeal points to a legal mistake, or to a finding with no evidence behind it."),
+ ("Do I have to follow the orders while I decide?","Generally yes. In Connecticut family cases there is no automatic stay of orders for periodic alimony, support, custody or visitation, even after an appeal is filed. You can ask the court for a stay (Practice Book 61-11 (c))."),
+ ("I have new evidence. Can the Appellate Court look at it?","Generally no. An appeal is decided on the record made in the trial court, and the court does not have to consider a claim that was not raised there (Practice Book 60-5). New evidence may point to a different motion, so mention it when you call."),
+ ("It has already been more than 20 days. Is it too late?","It may be, but call right away. A motion filed in time may have started a new appeal period, and the trial judge can extend the time to appeal by up to 20 days in some cases (Practice Book 63-1 (c) and 66-1 (a))."),
+]
+CALLBACK = "https://intaker.com/richrochlin/main"
+lt = f'''<section class="lp-hero"><div class="wrap"><div>
+<h1>Just lost your Connecticut divorce trial?</h1>
+<p class="lead">You may be able to appeal, but the time to decide is short. Rich Rochlin is a Connecticut divorce trial lawyer who handles appeals for a flat fee. He will tell you honestly whether yours is worth filing.</p>
+<div class="lp-act"><a class="btn" href="tel:{PHONE_TEL}">Call {PHONE}</a><a class="btn line" href="{CALLBACK}">Request a call back</a></div>
+<p class="note">Please do not send case details online. Have the date of your decision ready.</p>
+</div><div class="lp-clock"><b>20</b><p class="unit">days to appeal, in most cases</p><p>The time starts the day the decision is announced in court. If notice comes only by mail or electronically, it starts the day the clerk sent it to counsel of record, not the day you read it.</p><p><a href="{PB}471">Practice Book 63-1</a>. Do not calculate your own deadline from this page. Call.</p></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>What you can do now</h2>
+<p class="lead">An appeal is one of four options in Connecticut, and it is not always the best one.</p>
+{options_html}
+<p style="margin-top:28px">For the exceptions and the deadlines after filing, read <a class="more" href="divorce-appeal-deadline.html">how the 20-day deadline works</a>.</p>
+</div></section>
+<section class="band stone"><div class="wrap split">
+<div><h2>Is it worth appealing?</h2>
+<p>An appeal is not a second trial. The Appellate Court looks for mistakes in the decision. These are worth a closer look:</p>
+<ul class="checks"><li>The judge used the wrong legal test or skipped a required step</li><li>A number in the decision has no evidence behind it</li><li>An asset was counted, valued or left out in error</li><li>You were not given a fair chance to present your case</li></ul>
+<p>Sometimes the honest answer is not to appeal. It is better to hear that before you spend the money.</p></div>
+<div><h2>Start with an evaluation: {FEES["eval"]}</h2>
+<p>Rich reviews your decision and the record and gives you a written assessment of the issues and your odds. If you hire us for the appeal, the {FEES["eval"]} is credited toward the flat fee.</p>
+<p><a class="more" href="flat-fee-appeals.html">See all the flat fees</a></p>
+<h3 style="margin-top:32px">Have these ready when you call</h3>
+<ul class="checks"><li>The date you got the decision, and how it reached you</li><li>The written decision, if there is one</li><li>Your docket number</li><li>Any motions filed since the decision</li></ul>
+<p class="note">Your written fee agreement controls. Court costs and transcripts are separate.</p></div>
+</div></section>
+<section class="band"><div class="wrap split center">
+<div>{PORTRAIT}</div>
+<div><h2>A divorce trial lawyer will read your decision.</h2>
+<p>Rich Rochlin has practiced in Connecticut for 26 years and tries contested divorce and custody cases himself. He knows what a family judge has to find and where a trial record tends to have gaps.</p>
+<p>You can call him even if another lawyer handled your trial.</p>
+<p><a class="btn" href="tel:{PHONE_TEL}">Call {PHONE}</a></p></div>
+</div></section>
+<section class="band stone"><div class="wrap" style="max-width:920px">
+<h2>Questions people ask first</h2>
+{faq_html(LP_FAQ)}
+<p class="note" style="margin-top:40px">Sources: Connecticut Practice Book, official 2026 edition: <a href="{PB}471">section 63-1</a>, <a href="{PB}481">section 66-1</a>, <a href="{PB}462">section 61-11</a>, <a href="{PB}454">section 60-5</a>, <a href="{PB}222">section 11-11</a>, <a href="{PB}267">section 17-4</a>; <a href="https://www.cga.ct.gov/current/pub/chap_815j.htm">Connecticut General Statutes sections 46b-56 and 46b-86</a>. Also checked against the <a href="https://www.jud.ct.gov/LegalResources/Docs/LJDocs/Misc/2026/29/pblj_8803.pdf">appellate</a> and <a href="https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf">Superior Court</a> rule amendments effective January 1, 2027, which do not change the sections cited here. Last checked December 25, 2026. This page is general information, not legal advice about your case.</p>
+</div></section>'''
+page("lost-divorce-trial.html","Lost Your Connecticut Divorce Trial? Your Options Now",
+ "Lost your divorce trial in Connecticut? Compare an appeal, a motion to reargue, a motion to open and a later modification, and call before time runs out.",
+ "Lost your divorce trial", lt, landing=True)
+
 # ---------------- 404
 nf = head("Page not found","That page is not here","The page may have moved. Try one of these instead.") + f'''
 <section class="band"><div class="wrap"><ul class="checks" style="max-width:560px">{"".join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV)}</ul></div></section>'''
 page("404.html","Page not found | Rich Rochlin","The page you were looking for could not be found.","Page not found", nf)
 
-urls = [DOMAIN+"/"] + [DOMAIN+"/"+h for h,_ in NAV[1:]]
+urls = [DOMAIN+"/"] + [DOMAIN+"/"+h for h,_ in NAV[1:]+LANDING]
 open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n" for u in urls)+"</urlset>\n")
 open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 open(os.path.join(OUT,"CNAME"),"w").write("www.ctdivorceappeals.com\n")
