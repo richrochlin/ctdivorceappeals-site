@@ -5,6 +5,7 @@ NAME = "Rich Rochlin"
 FIRM = "Rich Rochlin Law Group, LLC"
 PHONE = "(860) 357-9158"
 PHONE_TEL = "+18603579158"
+EMAIL = "rich@richrochlinlaw.com"
 
 OFFICES_L = [("West Hartford","10 N Main St #3","West Hartford, CT 06107","(860) 357-9158","+18603579158"),
  ("Middletown","124 Washington Street, Suite 300","Middletown, CT 06457","(860) 357-9158","+18603579158"),
@@ -48,12 +49,12 @@ def page(fn, title, desc, h1crumb, body, schema=None, landing=False):
     menu_btn = '''<button class="menu" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><i></i><i></i><i></i></button>''' if not landing else ""
     menu_js = '''<script>(()=>{const h=document.getElementById('top'),b=h.querySelector('.menu');b.addEventListener('click',()=>{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)});})();</script>''' if not landing else ""
     footer = f'''<footer><div class="wrap">
-<div><b class="f">{NAME}</b><p>Flat-fee divorce and family appeals in the Connecticut Appellate and Supreme Courts.</p><p>{FIRM}<br><a href="https://www.richrochlinlaw.com/" style="display:inline">richrochlinlaw.com</a></p></div>
+<div><b class="f">{NAME}</b><p>Flat-fee divorce and family appeals in the Connecticut Appellate and Supreme Courts.</p><p>{FIRM}<br><a href="https://www.richrochlinlaw.com/" style="display:inline">richrochlinlaw.com</a><br><a href="mailto:{EMAIL}" style="display:inline">{EMAIL}</a></p></div>
 <div><h4>Practice</h4>{"".join(f'<a href="{h}">{t}</a>' for h,t in FOOTNAV[:6])}</div>
 <div><h4>Firm</h4>{"".join(f'<a href="{h}">{t}</a>' for h,t in FOOTNAV[6:])}<a href="tel:{PHONE_TEL}">{PHONE}</a></div>
 <div><h4>Offices</h4>{offices}</div>
 {legal}
-</div></footer>''' if not landing else f'''<footer class="lp-foot"><div class="wrap"><p>{FIRM}, 10 N Main St #3, West Hartford, CT 06107. <a href="tel:{PHONE_TEL}">{PHONE}</a></p><p><a href="index.html">{DOMAIN.replace("https://www.","")}</a></p>{legal}</div></footer>'''
+</div></footer>''' if not landing else f'''<footer class="lp-foot"><div class="wrap"><p>{FIRM}, 10 N Main St #3, West Hartford, CT 06107. <a href="tel:{PHONE_TEL}">{PHONE}</a></p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p><p><a href="index.html">{DOMAIN.replace("https://www.","")}</a></p>{legal}</div></footer>'''
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -87,12 +88,6 @@ def page(fn, title, desc, h1crumb, body, schema=None, landing=False):
 </main>
 {footer}
 {menu_js}
-<script>(function (w,d,s,v,odl){{(w[v]=w[v]||{{}})['odl']=odl;;
-var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;
-j.src='https://intaker.azureedge.net/widget/chat.min.js';
-f.parentNode.insertBefore(j,f);
-}})(window, document, 'script','Intaker', 'richrochlin');
-</script>
 </body>
 </html>'''
     open(os.path.join(OUT, fn), "w").write(html)
@@ -328,12 +323,12 @@ page("faq.html","Connecticut Divorce Appeal FAQ | Cost, Deadline, Odds",
  "FAQ", faqp, [faq_schema])
 
 # ---------------- Contact
-contact = head("Contact","Request a flat-fee appeal evaluation",f"Call {PHONE}, or request a call back. Tell us the date of the decision so we can check your deadline.") + f'''
+contact = head("Contact","Request a flat-fee appeal evaluation",f"Call {PHONE}, or email Rich. Tell us the date of the decision so we can check your deadline.") + f'''
 <section class="band"><div class="wrap split wide"><div>
 <h2>Talk to Rich about your appeal</h2>
-<p>Please do not send case details online. We will discuss them by phone, where the conversation is confidential.</p>
-<p style="display:flex;flex-wrap:wrap;gap:14px;margin-top:28px"><a class="btn" href="tel:{PHONE_TEL}">Call {PHONE}</a><a class="btn line" href="https://intaker.com/richrochlin/main">Request a call back online</a></p>
-<p class="note">The online request goes to the Rich Rochlin Law Group intake team. Share only your name, number and the date of the decision. Contacting this office does not create an attorney-client relationship.</p>
+<p>Please do not put case details in an email. We will discuss them by phone, where the conversation is confidential.</p>
+<p style="display:flex;flex-wrap:wrap;gap:14px;margin-top:28px"><a class="btn" href="tel:{PHONE_TEL}">Call {PHONE}</a><a class="btn line" href="mailto:{EMAIL}">Email {EMAIL}</a></p>
+<p class="note">If you email, send only your name, number and the date of the decision. Contacting this office does not create an attorney-client relationship.</p>
 </div><div class="panel"><p class="kicker">Have these ready</p>
 <ul class="checks"><li>The date you received notice of the decision</li><li>The written decision or judgment</li><li>The docket number</li><li>Whether any post-judgment motions were filed</li></ul></div></div>
 <div class="wrap" style="margin-top:72px"><p class="kicker">Offices</p>{OFFICE_CARDS}</div></section>'''
@@ -426,12 +421,11 @@ LP_FAQ = [
  ("I have new evidence. Can the Appellate Court look at it?","Generally no. An appeal is decided on the record made in the trial court, and the court does not have to consider a claim that was not raised there (Practice Book 60-5). New evidence may point to a different motion, so mention it when you call."),
  ("It has already been more than 20 days. Is it too late?","It may be, but call right away. A motion filed in time may have started a new appeal period, and the trial judge can extend the time to appeal by up to 20 days in some cases (Practice Book 63-1 (c) and 66-1 (a))."),
 ]
-CALLBACK = "https://intaker.com/richrochlin/main"
 lt = f'''<section class="lp-hero"><div class="wrap"><div>
 <h1>Just lost your Connecticut divorce trial?</h1>
 <p class="lead">You may be able to appeal, but the time to decide is short. Rich Rochlin is a Connecticut divorce trial lawyer who handles appeals for a flat fee. He will tell you honestly whether yours is worth filing.</p>
-<div class="lp-act"><a class="btn" href="tel:{PHONE_TEL}">Call {PHONE}</a><a class="btn line" href="{CALLBACK}">Request a call back</a></div>
-<p class="note">Please do not send case details online. Have the date of your decision ready.</p>
+<div class="lp-act"><a class="btn" href="tel:{PHONE_TEL}">Call {PHONE}</a><a class="btn line" href="mailto:{EMAIL}">Email Rich</a></div>
+<p class="note">If you email {EMAIL}, send only your name, number and the date of the decision.</p>
 </div><div class="lp-clock"><b>20</b><p class="unit">days to appeal, in most cases</p><p>The time starts the day the decision is announced in court. If notice comes only by mail or electronically, it starts the day the clerk sent it to counsel of record, not the day you read it.</p><p><a href="{PB}471">Practice Book 63-1</a>. Do not calculate your own deadline from this page. Call.</p></div>
 </div></section>
 <section class="band"><div class="wrap">
