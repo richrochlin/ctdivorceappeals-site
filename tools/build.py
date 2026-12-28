@@ -88,6 +88,12 @@ def page(fn, title, desc, h1crumb, body, schema=None, landing=False):
 </main>
 {footer}
 {menu_js}
+<script>(function (w,d,s,v,odl){{(w[v]=w[v]||{{}})['odl']=odl;;
+var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;
+j.src='https://cdn.intaker.com/widget/chat.min.js';
+f.parentNode.insertBefore(j,f);
+}})(window, document, 'script','Intaker', 'richrochlin');
+</script>
 </body>
 </html>'''
     open(os.path.join(OUT, fn), "w").write(html)
