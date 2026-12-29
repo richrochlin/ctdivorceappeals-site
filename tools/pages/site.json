@@ -1,0 +1,95 @@
+{
+ "domain": "https://www.ctdivorceappeals.com",
+ "date": "2026-12-28",
+ "og": "Rich Rochlin | Connecticut Divorce Appeals",
+ "theme": "#0e1b2c",
+ "fonts": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap",
+ "header": "<header class=\"top\" id=\"top\"><div class=\"wrap\">\n<a class=\"brand\" href=\"index.html\"><b>Rich Rochlin</b><small>Connecticut Divorce Appeals</small></a>\n<nav class=\"main\" id=\"mainnav\" aria-label=\"Main\"><a href=\"flat-fee-appeals.html\">Flat Fees</a><a href=\"ct-divorce-appeal-process.html\">The Process</a><a href=\"for-lawyers.html\">For Lawyers</a><a href=\"about.html\">About</a><a href=\"faq.html\">FAQ</a><a class=\"navcta\" href=\"contact.html\">Consultation</a></nav>\n<a class=\"phone\" href=\"tel:+18603579158\"><small>20-day deadline? Call</small>(860) 357-9158</a>\n<a class=\"mcall\" href=\"tel:+18603579158\">Call</a>\n<button class=\"menu\" aria-expanded=\"false\" aria-controls=\"mainnav\" aria-label=\"Menu\"><i></i><i></i><i></i></button>\n</div></header>",
+ "cta": "<section class=\"band cta-band\"><div class=\"wrap\">\n<div><h2>The appeal clock started the day you got the decision.</h2><p>Flat-fee appeal evaluations for Connecticut family cases. Call <a href=\"tel:+18603579158\">(860) 357-9158</a>.</p></div>\n<a class=\"btn\" href=\"contact.html\">Request an evaluation</a>\n</div></section>",
+ "tagline": "Flat-fee divorce and family appeals in the Connecticut Appellate and Supreme Courts.",
+ "legal": "<p class=\"legal\">Attorney advertising. This website is general information about Connecticut family appeals and is not legal advice. Appeal deadlines are short and strict; do not rely on this site to calculate yours. Contacting this office does not create an attorney-client relationship. Flat fees are set in a written agreement after review of your case; court filing fees and transcript costs are separate. Prior results do not guarantee a similar outcome. Best Lawyers and Super Lawyers recognitions are awarded by those organizations; see their websites for selection methodology.</p>",
+ "scripts": "<script>(()=>{const h=document.getElementById('top'),b=h.querySelector('.menu');b.addEventListener('click',()=>{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)});})();</script>\n<script>(function (w,d,s,v,odl){(w[v]=w[v]||{})['odl']=odl;;\nvar f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;\nj.src='https://cdn.intaker.com/widget/chat.min.js';\nf.parentNode.insertBefore(j,f);\n})(window, document, 'script','Intaker', 'richrochlin');\n</script>",
+ "offices": [
+  [
+   "West Hartford",
+   "10 N Main St #3",
+   "West Hartford, CT 06107",
+   "(860) 357-9158",
+   "+18603579158"
+  ],
+  [
+   "Middletown",
+   "124 Washington Street, Suite 300",
+   "Middletown, CT 06457",
+   "(860) 357-9158",
+   "+18603579158"
+  ],
+  [
+   "Bristol",
+   "5 Maple St",
+   "Bristol, CT 06010",
+   "(860) 847-8537",
+   "+18608478537"
+  ]
+ ],
+ "footer": [
+  [
+   [
+    "Practice",
+    [
+     [
+      "flat-fee-appeals.html",
+      "Flat fees"
+     ],
+     [
+      "custody-appeals.html",
+      "Custody appeals"
+     ],
+     [
+      "alimony-property-division-appeals.html",
+      "Alimony and property appeals"
+     ],
+     [
+      "divorce-appeal-deadline.html",
+      "The 20-day deadline"
+     ],
+     [
+      "motion-to-reargue-divorce.html",
+      "Motions to reargue"
+     ],
+     [
+      "stay-of-orders-during-appeal.html",
+      "Stays during an appeal"
+     ],
+     [
+      "ct-divorce-appeal-process.html",
+      "The appeal process"
+     ],
+     [
+      "for-lawyers.html",
+      "For family lawyers"
+     ]
+    ]
+   ]
+  ],
+  [
+   [
+    "Firm",
+    [
+     [
+      "about.html",
+      "About"
+     ],
+     [
+      "faq.html",
+      "FAQ"
+     ],
+     [
+      "contact.html",
+      "Contact"
+     ]
+    ]
+   ]
+  ]
+ ]
+}
