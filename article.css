@@ -1,0 +1,24 @@
+/* Markdown articles (tools/build_articles.py). Uses the colors and fonts of style.css. */
+.wrap.article{max-width:920px}
+.article h2{margin-top:56px}
+.article h3{margin-top:36px}
+.article h4{margin:28px 0 .5em;font:600 18px/1.35 var(--sans)}
+.article>:first-child{margin-top:0}
+.article a{overflow-wrap:anywhere}
+.article ol{padding-left:26px;margin:0 0 1.1em}
+.article ol li{padding-left:6px;margin:10px 0}
+.article li ul,.article li ol{margin:8px 0 0;padding-left:22px}
+.article .checks li li{padding:0 0 0 4px;border:0;margin:6px 0}
+.article .checks li li::before{content:none}
+.article li>p:last-child{margin-bottom:0}
+.article blockquote p:last-child{margin-bottom:0}
+.article hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+.article img{margin:28px 0}
+.article figure{margin:28px 0}
+.article figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.article pre{overflow-x:auto;padding:20px;border:1px solid var(--line);font-size:14px;line-height:1.55}
+.article .table-scroll{overflow-x:auto;margin:28px 0}
+.article table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.article th,.article td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.article th{font-weight:600;border-bottom:2px solid var(--ink)}
+.article .note{margin-top:48px}
