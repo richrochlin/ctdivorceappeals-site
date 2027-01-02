@@ -1,0 +1,55 @@
+# Builds the site (existing pages plus Markdown articles in content/articles/).
+# Pull request: checks the article and attaches a preview. Nothing is published.
+# Push to main: builds and publishes to GitHub Pages.
+# One-time setup: Settings > Pages > Source: "GitHub Actions".
+name: Site
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # article dates come from the file history
+          persist-credentials: false
+      - name: Test the article builder
+        if: github.event_name == 'pull_request'
+        run: python3 tools/test_articles.py
+      - name: Build the site
+        run: python3 tools/build_articles.py --out _site
+      - name: Attach a preview to the pull request
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-preview
+          path: _site
+          retention-days: 14
+      - name: Package for GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

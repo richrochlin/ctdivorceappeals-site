@@ -1,5 +1,6 @@
 """Builds the guide pages in tools/pages/ and lists them in sitemap.xml.
-Run after tools/build.py, from the repo root: python3 tools/add_pages.py"""
+Run after tools/build.py, from the repo root: python3 tools/add_pages.py
+page() is also the template for Markdown articles (tools/build_articles.py)."""
 import glob, hashlib, json, os, re
 C = json.load(open("tools/pages/site.json"))
 D = C["domain"]
@@ -11,23 +12,18 @@ def footer():
 {cols}<div><h4>Offices</h4>{offices}</div>
 {C["legal"]}
 </div></footer>'''
-def esc(s): return s.replace("&", "&amp;").replace('"', "&quot;")
-cssv = hashlib.md5(open("style.css", "rb").read()).hexdigest()[:8]
-sm = open("sitemap.xml").read()
-for path in sorted(glob.glob("tools/pages/*.html")):
-    fn = os.path.basename(path); src = open(path).read()
-    title, desc, crumb = [re.search(rf"<!-- {k}: (.*?) -->", src)[1] for k in ("title", "desc", "crumb")]
-    body = re.sub(r"<!--.*?-->\n", "", src)
-    h1 = re.search(r"<h1>(.*?)</h1>", body)[1]
+def esc(s): return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
+def page(fn, title, desc, crumb, h1, body, published, modified, css=""):
+    cssv = hashlib.md5(open("style.css", "rb").read()).hexdigest()[:8]
     url = f"{D}/{fn}"; img = f"{D}/img/share.jpg"; t, d = esc(title), esc(desc)
-    body = body.replace("{CRUMBS}", f'<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; {crumb}</nav>').replace("{CTA}", C["cta"])
+    body = body.replace("{CRUMBS}", f'<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; {esc(crumb)}</nav>').replace("{CTA}", C["cta"])
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": D + "/"}, {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]},
         {"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc, "url": url, "image": img,
          "author": {"@type": "Person", "@id": D + "/#rich", "name": "Rich Rochlin", "url": D + "/about.html"}, "publisher": {"@type": "Organization", "@id": D + "/#firm", "name": "Rich Rochlin Law Group, LLC"},
-         "datePublished": C["date"], "dateModified": C["date"], "inLanguage": "en-US"}]
-    lds = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in ld)
-    open(fn, "w").write(f'''<!DOCTYPE html>
+         "datePublished": published, "dateModified": modified, "inLanguage": "en-US"}]
+    lds = "".join(f'<script type="application/ld+json">{json.dumps(x).replace('<', chr(92) + 'u003c')}</script>' for x in ld)
+    return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -43,7 +39,7 @@ for path in sorted(glob.glob("tools/pages/*.html")):
 <meta name="theme-color" content="{C["theme"]}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{C["fonts"]}" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v={cssv}">
+<link rel="stylesheet" href="style.css?v={cssv}">{css}
 {lds}
 </head>
 <body>
@@ -53,7 +49,18 @@ for path in sorted(glob.glob("tools/pages/*.html")):
 {footer()}
 {C["scripts"]}
 </body>
-</html>''')
-    if url not in sm:
-        sm = sm.replace("</urlset>", f'  <url><loc>{url}</loc><lastmod>{C["date"]}</lastmod></url>\n</urlset>')
-open("sitemap.xml", "w").write(sm)
+</html>'''
+def main():
+    sm = open("sitemap.xml").read()
+    for path in sorted(glob.glob("tools/pages/*.html")):
+        fn = os.path.basename(path); src = open(path).read()
+        title, desc, crumb = [re.search(rf"<!-- {k}: (.*?) -->", src)[1] for k in ("title", "desc", "crumb")]
+        body = re.sub(r"<!--.*?-->\n", "", src)
+        h1 = re.search(r"<h1>(.*?)</h1>", body)[1]
+        open(fn, "w").write(page(fn, title, desc, crumb, h1, body, C["date"], C["date"]))
+        url = f"{D}/{fn}"
+        if url not in sm:
+            sm = sm.replace("</urlset>", f'  <url><loc>{url}</loc><lastmod>{C["date"]}</lastmod></url>\n</urlset>')
+    open("sitemap.xml", "w").write(sm)
+if __name__ == "__main__":
+    main()
